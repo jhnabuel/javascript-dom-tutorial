@@ -1,10 +1,15 @@
 var form = document.getElementById("addForm");
 var itemList = document.getElementById("items")
-
+var filter = document.getElementById("filter")
 // Form submit element
 form.addEventListener("submit", addItem);
 
+// Delete event
 itemList.addEventListener("click", deleteItem)
+
+// Filter event
+filter.addEventListener("keyup", filterItems)
+
 
 function addItem(e) {
     e.preventDefault();
@@ -39,4 +44,26 @@ function deleteItem(e) {
         }
     }
 
+}
+
+function filterItems(e) {
+
+    // convert to lower case
+    var text = e.target.value.toLowerCase().trim();
+    console.log(text)
+
+    // get list 
+    var items = itemList.getElementsByTagName('li')
+
+    // convert to an array
+
+    Array.from(items).forEach(function (item) {
+        var itemName = item.querySelector('span').textContent.toLowerCase();
+
+        if (itemName.includes(text)) {
+            item.classList.remove('d-none');
+        } else {
+            item.classList.add('d-none');
+        }
+    });
 }
